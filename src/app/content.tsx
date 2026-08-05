@@ -7,10 +7,11 @@ import { Button } from "@/components/button";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { ModuleAssembly } from "@/components/module-assembly";
 import { BackgroundImage } from "@/components/background-image";
+import { StickyQualifyBar } from "@/components/sticky-qualify-bar";
 
 /* ============================================
    FYNX Homepage
-   Pacing: Hook → Problem → Education → Mid-CTA → Solution → Audiences → Proof → Partners → CTA
+   Pacing: Hook → Problem → Education → CTA band → Solution → Audiences → CTA band → Proof → Partners → CTA
    ============================================ */
 
 // ---- Hero ----
@@ -264,22 +265,18 @@ function Mismatch() {
   );
 }
 
-// ---- Mid-page CTA ----
-function MidCTA() {
+// ---- Inline CTA band (used at the two long gaps between conversion points) ----
+function CTABand({ heading, sub }: { heading: string; sub: string }) {
   return (
     <section className="bg-fynx-dark border-y border-fynx-border">
       <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
-          <p className="font-display text-xl font-bold">
-            Building a prefab or modular home?
-          </p>
-          <p className="text-fynx-text-secondary text-sm mt-1">
-            See if your project fits. No obligation, no commitment.
-          </p>
+          <p className="font-display text-xl font-bold">{heading}</p>
+          <p className="text-fynx-text-secondary text-sm mt-1">{sub}</p>
         </div>
-        <Button href="/contact">
+        <Button href="/contact" className="w-full sm:w-auto">
           See if your project qualifies
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
         </Button>
@@ -607,7 +604,7 @@ function Partners() {
 // ---- CTA / Lead Capture ----
 function CTASection() {
   return (
-    <Section className="bg-fynx-dark relative overflow-hidden" grid>
+    <Section id="enquiry" className="bg-fynx-dark relative overflow-hidden" grid>
       <BackgroundImage src="/images/sections/completed-home.webp" alt="" opacity={0.05} />
       <div className="grid md:grid-cols-2 gap-16 items-start">
         <div>
@@ -654,13 +651,21 @@ export function HomeContent() {
       <Hero />
       <Problem />
       <Mismatch />
-      <MidCTA />
+      <CTABand
+        heading="Building a prefab or modular home?"
+        sub="See if your project fits. No obligation, no commitment."
+      />
       <Solution />
       <Audiences />
+      <CTABand
+        heading="Ready to talk about your project?"
+        sub="Tell us what you're building and a specialist will be in touch within one business day."
+      />
       <Proof />
       <Trust />
       <Partners />
       <CTASection />
+      <StickyQualifyBar formId="enquiry" />
     </>
   );
 }

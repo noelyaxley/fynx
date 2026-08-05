@@ -35,7 +35,7 @@ export function Button({
   disabled,
   onClick,
 }: ButtonProps) {
-  const classes = `inline-flex items-center justify-center gap-2 transition-all duration-200 font-display tracking-wide ${variants[variant]} ${sizes[size]} ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2 transition-all duration-200 font-display tracking-wide focus-visible:outline-2 focus-visible:outline-fynx-gold focus-visible:outline-offset-2 ${variants[variant]} ${sizes[size]} ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`;
 
   if (href) {
     return (

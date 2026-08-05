@@ -13,8 +13,10 @@
   --fynx-dark: #111114;
   --fynx-surface: #18181C;
   --fynx-surface-light: #222228;
-  --fynx-border: #2A2A32;
-  --fynx-border-light: #3A3A44;
+  --fynx-border: #3F3F4A;
+  --fynx-border-light: #565663;
+  /* Interactive control boundaries — 3:1 against both surface and black (WCAG 1.4.11) */
+  --fynx-input-border: #64647A;
 
   /* Primary accent: FYNX Yellow — from logo */
   --fynx-gold: #FFB82C;
@@ -47,6 +49,7 @@
   --color-fynx-surface-light: var(--fynx-surface-light);
   --color-fynx-border: var(--fynx-border);
   --color-fynx-border-light: var(--fynx-border-light);
+  --color-fynx-input-border: var(--fynx-input-border);
   --color-fynx-gold: var(--fynx-gold);
   --color-fynx-gold-light: var(--fynx-gold-light);
   --color-fynx-gold-dark: var(--fynx-gold-dark);

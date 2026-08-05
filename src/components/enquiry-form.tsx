@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Turnstile } from "react-turnstile";
 import { Button } from "./button";
 
@@ -21,6 +21,14 @@ const audiences: { value: AudienceType; label: string }[] = [
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
+// Fields sit on --fynx-black so they read as recessed inside the --fynx-surface
+// card; the border and the focus ring both clear 3:1 against that fill.
+const fieldClasses =
+  "w-full bg-fynx-black border border-fynx-input-border px-4 py-3 text-sm text-fynx-text placeholder:text-fynx-text-muted focus:border-fynx-gold focus-visible:outline-2 focus-visible:outline-fynx-gold focus-visible:outline-offset-2 transition-colors";
+
+const labelClasses =
+  "block text-xs font-display font-semibold uppercase tracking-wider text-fynx-text-muted mb-2";
+
 export function EnquiryForm({
   defaultAudience,
   compact = false,
@@ -29,6 +37,22 @@ export function EnquiryForm({
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [audience, setAudience] = useState<AudienceType>(defaultAudience || "homeowner");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Radio-group keyboard model for the audience chips
+  function handleChipKeyDown(e: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    const step =
+      e.key === "ArrowRight" || e.key === "ArrowDown"
+        ? 1
+        : e.key === "ArrowLeft" || e.key === "ArrowUp"
+          ? -1
+          : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (index + step + audiences.length) % audiences.length;
+    setAudience(audiences[next].value);
+    chipRefs.current[next]?.focus();
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -101,19 +125,29 @@ export function EnquiryForm({
       {/* Audience selector */}
       {!defaultAudience && (
         <div>
-          <label className="block text-xs font-display font-semibold uppercase tracking-wider text-fynx-text-muted mb-3">
+          <span
+            id="audience-label"
+            className="block text-xs font-display font-semibold uppercase tracking-wider text-fynx-text-muted mb-3"
+          >
             I am a
-          </label>
-          <div className="grid grid-cols-2 gap-2">
-            {audiences.map((a) => (
+          </span>
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="audience-label">
+            {audiences.map((a, i) => (
               <button
                 key={a.value}
+                ref={(el) => {
+                  chipRefs.current[i] = el;
+                }}
                 type="button"
+                role="radio"
+                aria-checked={audience === a.value}
+                tabIndex={audience === a.value ? 0 : -1}
                 onClick={() => setAudience(a.value)}
-                className={`px-3 py-2.5 text-sm border transition-colors ${
+                onKeyDown={(e) => handleChipKeyDown(e, i)}
+                className={`flex items-center justify-center min-h-[44px] px-3 py-2 text-sm border transition-colors focus-visible:outline-2 focus-visible:outline-fynx-gold focus-visible:outline-offset-2 ${
                   audience === a.value
                     ? "border-fynx-gold bg-fynx-gold/10 text-fynx-gold"
-                    : "border-fynx-border text-fynx-text-secondary hover:border-fynx-border-light"
+                    : "border-fynx-input-border text-fynx-text-secondary hover:border-fynx-gold/60 hover:text-fynx-text"
                 }`}
               >
                 {a.label}
@@ -126,7 +160,7 @@ export function EnquiryForm({
       {/* Name fields */}
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label htmlFor="firstName" className="block text-xs font-display font-semibold uppercase tracking-wider text-fynx-text-muted mb-2">
+          <label htmlFor="firstName" className={labelClasses}>
             First name
           </label>
           <input
@@ -134,11 +168,11 @@ export function EnquiryForm({
             name="firstName"
             type="text"
             required
-            className="w-full bg-fynx-surface border border-fynx-border px-4 py-3 text-sm text-fynx-text placeholder:text-fynx-text-muted focus:border-fynx-gold focus:outline-none transition-colors"
+            className={fieldClasses}
           />
         </div>
         <div>
-          <label htmlFor="lastName" className="block text-xs font-display font-semibold uppercase tracking-wider text-fynx-text-muted mb-2">
+          <label htmlFor="lastName" className={labelClasses}>
             Last name
           </label>
           <input
@@ -146,14 +180,14 @@ export function EnquiryForm({
             name="lastName"
             type="text"
             required
-            className="w-full bg-fynx-surface border border-fynx-border px-4 py-3 text-sm text-fynx-text placeholder:text-fynx-text-muted focus:border-fynx-gold focus:outline-none transition-colors"
+            className={fieldClasses}
           />
         </div>
       </div>
 
       {/* Email */}
       <div>
-        <label htmlFor="email" className="block text-xs font-display font-semibold uppercase tracking-wider text-fynx-text-muted mb-2">
+        <label htmlFor="email" className={labelClasses}>
           Email
         </label>
         <input
@@ -161,21 +195,21 @@ export function EnquiryForm({
           name="email"
           type="email"
           required
-          className="w-full bg-fynx-surface border border-fynx-border px-4 py-3 text-sm text-fynx-text placeholder:text-fynx-text-muted focus:border-fynx-gold focus:outline-none transition-colors"
+          className={fieldClasses}
         />
       </div>
 
       {/* Phone */}
       {!compact && (
         <div>
-          <label htmlFor="phone" className="block text-xs font-display font-semibold uppercase tracking-wider text-fynx-text-muted mb-2">
+          <label htmlFor="phone" className={labelClasses}>
             Phone <span className="text-fynx-text-muted font-normal normal-case tracking-normal">(optional)</span>
           </label>
           <input
             id="phone"
             name="phone"
             type="tel"
-            className="w-full bg-fynx-surface border border-fynx-border px-4 py-3 text-sm text-fynx-text placeholder:text-fynx-text-muted focus:border-fynx-gold focus:outline-none transition-colors"
+            className={fieldClasses}
           />
         </div>
       )}
@@ -183,14 +217,14 @@ export function EnquiryForm({
       {/* Message */}
       {!compact && (
         <div>
-          <label htmlFor="message" className="block text-xs font-display font-semibold uppercase tracking-wider text-fynx-text-muted mb-2">
+          <label htmlFor="message" className={labelClasses}>
             Tell us about your project <span className="text-fynx-text-muted font-normal normal-case tracking-normal">(optional)</span>
           </label>
           <textarea
             id="message"
             name="message"
             rows={3}
-            className="w-full bg-fynx-surface border border-fynx-border px-4 py-3 text-sm text-fynx-text placeholder:text-fynx-text-muted focus:border-fynx-gold focus:outline-none transition-colors resize-none"
+            className={`${fieldClasses} resize-none`}
           />
         </div>
       )}
@@ -217,7 +251,7 @@ export function EnquiryForm({
       </Button>
 
       {status === "error" && (
-        <p className="text-sm text-fynx-error text-center">
+        <p className="text-sm text-fynx-error text-center" role="alert">
           Something went wrong. Please try again or email noel@fynx.com.au
         </p>
       )}
