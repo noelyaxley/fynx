@@ -252,7 +252,11 @@ export function EnquiryForm({
 
       {status === "error" && (
         <p className="text-sm text-fynx-error text-center" role="alert">
-          Something went wrong. Please try again or email noel@fynx.com.au
+          We couldn&apos;t confirm your enquiry was delivered. Please try again or{" "}
+          <a href="mailto:noel@fynx.com.au" className="underline underline-offset-2 hover:text-fynx-gold">
+            email noel@fynx.com.au
+          </a>
+          .
         </p>
       )}
 

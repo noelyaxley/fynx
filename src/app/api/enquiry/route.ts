@@ -7,9 +7,13 @@ function sanitize(input: unknown): string {
   return input.replace(/<[^>]*>/g, "").trim().slice(0, 500);
 }
 
-function providerError(status: number) {
+function providerError(status: number, deliveryUnknown = false) {
   return NextResponse.json(
-    { error: "We couldn't submit your enquiry. Please try again or email noel@fynx.com.au" },
+    {
+      error: deliveryUnknown
+        ? "We couldn't confirm whether your enquiry was delivered. Please try again later or email noel@fynx.com.au"
+        : "We couldn't submit your enquiry. Please try again or email noel@fynx.com.au",
+    },
     { status }
   );
 }
@@ -35,12 +39,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Request too large" }, { status: 413 });
     }
 
-    const data = await request.json();
+    let data: Record<string, unknown>;
+    try {
+      const parsed: unknown = await request.json();
+      if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+      }
+      data = parsed as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+    }
 
     // Turnstile verification (if configured)
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
     if (turnstileSecret) {
-      const turnstileToken = data.turnstileToken;
+      const turnstileToken =
+        typeof data.turnstileToken === "string" ? data.turnstileToken.trim().slice(0, 2048) : "";
       if (!turnstileToken) {
         return NextResponse.json({ error: "CAPTCHA verification required" }, { status: 400 });
       }
@@ -91,7 +105,6 @@ export async function POST(request: Request) {
       firstname: firstName,
       lastname: lastName,
       email,
-      phone: phone || "",
       // Custom properties — create these in HubSpot first
       fynx_audience_type: audience,
       fynx_project_notes: message || "",
@@ -106,17 +119,24 @@ export async function POST(request: Request) {
       Authorization: `Bearer ${hubspotToken}`,
       "Content-Type": "application/json",
     };
-    const createResponse = await fetch(HUBSPOT_CONTACTS_URL, {
-      method: "POST",
-      headers: hubspotHeaders,
-      body: JSON.stringify({
-        properties: {
-          ...contactProperties,
-          hs_lead_status: "NEW",
-          lifecyclestage: "lead",
-        },
-      }),
-    });
+    let createResponse: Response;
+    try {
+      createResponse = await fetch(HUBSPOT_CONTACTS_URL, {
+        method: "POST",
+        headers: hubspotHeaders,
+        body: JSON.stringify({
+          properties: {
+            ...contactProperties,
+            phone: phone || "",
+            hs_lead_status: "NEW",
+            lifecyclestage: "lead",
+          },
+        }),
+      });
+    } catch {
+      console.error("Enquiry delivery status unknown: HubSpot create request failed");
+      return providerError(502, true);
+    }
 
     if (!createResponse.ok) {
       const createError = await readJson(createResponse);
@@ -131,11 +151,22 @@ export async function POST(request: Request) {
 
       // Preserve an existing contact's lifecycle and lead status. The form only
       // refreshes their submitted details; create-only defaults stay create-only.
-      const updateResponse = await fetch(`${HUBSPOT_CONTACTS_URL}/${contactId}`, {
-        method: "PATCH",
-        headers: hubspotHeaders,
-        body: JSON.stringify({ properties: contactProperties }),
-      });
+      let updateResponse: Response;
+      try {
+        updateResponse = await fetch(`${HUBSPOT_CONTACTS_URL}/${contactId}`, {
+          method: "PATCH",
+          headers: hubspotHeaders,
+          body: JSON.stringify({
+            properties: {
+              ...contactProperties,
+              ...(phone && { phone }),
+            },
+          }),
+        });
+      } catch {
+        console.error("Enquiry delivery status unknown: HubSpot update request failed");
+        return providerError(502, true);
+      }
 
       if (!updateResponse.ok) {
         console.error("Enquiry delivery failed: HubSpot update rejected", {
@@ -146,8 +177,8 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Enquiry submission error:", error);
+  } catch {
+    console.error("Enquiry submission failed unexpectedly");
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

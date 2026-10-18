@@ -659,7 +659,7 @@ export function HomeContent() {
       <Audiences />
       <CTABand
         heading="Ready to talk about your project?"
-        sub="Tell us what you're building and a specialist will be in touch within one business day."
+        sub="Tell us what you're building so we can review your enquiry."
       />
       <Proof />
       <Trust />

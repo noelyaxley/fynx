@@ -20,7 +20,7 @@ const enquiry = {
 
 type FetchCall = [RequestInfo | URL, RequestInit | undefined];
 
-function request(body: Record<string, unknown> = enquiry) {
+function request(body: unknown = enquiry) {
   return new Request("https://fynx.com.au/api/enquiry", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -90,6 +90,39 @@ describe("POST /api/enquiry", () => {
     assert.doesNotMatch(JSON.stringify(logs), new RegExp(enquiry.message));
   });
 
+  it("returns 400 for malformed JSON without logging the request body", async () => {
+    delete process.env.TURNSTILE_SECRET_KEY;
+    const logs: unknown[][] = [];
+    console.error = (...args: unknown[]) => void logs.push(args);
+    const malformedBody = `{"email":"${enquiry.email}"`;
+    const malformedRequest = new Request("https://fynx.com.au/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: malformedBody,
+    });
+
+    const result = await POST(malformedRequest);
+
+    assert.equal(result.status, 400);
+    assert.deepEqual(logs, []);
+  });
+
+  it("returns 400 for a null JSON body", async () => {
+    delete process.env.TURNSTILE_SECRET_KEY;
+
+    const result = await POST(request(null));
+
+    assert.equal(result.status, 400);
+  });
+
+  it("returns 400 for an array JSON body", async () => {
+    delete process.env.TURNSTILE_SECRET_KEY;
+
+    const result = await POST(request([enquiry]));
+
+    assert.equal(result.status, 400);
+  });
+
   it("returns 502 when HubSpot rejects a new contact", async () => {
     process.env.HUBSPOT_ACCESS_TOKEN = "test-token";
     delete process.env.TURNSTILE_SECRET_KEY;
@@ -120,6 +153,21 @@ describe("POST /api/enquiry", () => {
     assert.equal(updateBody.properties.email, enquiry.email);
   });
 
+  it("does not clear a stored phone when a duplicate enquiry omits it", async () => {
+    process.env.HUBSPOT_ACCESS_TOKEN = "test-token";
+    delete process.env.TURNSTILE_SECRET_KEY;
+    const calls = mockFetch(
+      response({ category: "CONFLICT", message: "Existing ID: 456" }, 409),
+      response({ id: "456" }, 200)
+    );
+
+    const result = await POST(request({ ...enquiry, phone: "" }));
+
+    assert.equal(result.status, 200);
+    const updateBody = JSON.parse(calls[1][1]?.body as string);
+    assert.equal("phone" in updateBody.properties, false);
+  });
+
   it("returns 502 when the existing contact update fails", async () => {
     process.env.HUBSPOT_ACCESS_TOKEN = "test-token";
     delete process.env.TURNSTILE_SECRET_KEY;
@@ -132,6 +180,24 @@ describe("POST /api/enquiry", () => {
     const result = await POST(request());
 
     assert.equal(result.status, 502);
+  });
+
+  it("reports an unknown delivery outcome without logging a network exception", async () => {
+    process.env.HUBSPOT_ACCESS_TOKEN = "test-token";
+    delete process.env.TURNSTILE_SECRET_KEY;
+    const logs: unknown[][] = [];
+    console.error = (...args: unknown[]) => void logs.push(args);
+    globalThis.fetch = (async () => {
+      throw new Error(`request failed for ${enquiry.email}: ${enquiry.message}`);
+    }) as typeof fetch;
+
+    const result = await POST(request());
+    const resultBody = await result.json();
+
+    assert.equal(result.status, 502);
+    assert.match(resultBody.error, /couldn't confirm whether your enquiry was delivered/i);
+    assert.doesNotMatch(JSON.stringify(logs), new RegExp(enquiry.email));
+    assert.doesNotMatch(JSON.stringify(logs), new RegExp(enquiry.message));
   });
 
   it("does not call HubSpot when Turnstile rejects the submission", async () => {
