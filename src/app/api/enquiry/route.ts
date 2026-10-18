@@ -1,8 +1,30 @@
-import { NextResponse } from "next/server";
+import { NextResponse } from "next/server.js";
+
+const HUBSPOT_CONTACTS_URL = "https://api.hubapi.com/crm/v3/objects/contacts";
 
 function sanitize(input: unknown): string {
   if (typeof input !== "string") return "";
   return input.replace(/<[^>]*>/g, "").trim().slice(0, 500);
+}
+
+function providerError(status: number) {
+  return NextResponse.json(
+    { error: "We couldn't submit your enquiry. Please try again or email noel@fynx.com.au" },
+    { status }
+  );
+}
+
+async function readJson(response: Response): Promise<Record<string, unknown>> {
+  try {
+    return (await response.json()) as Record<string, unknown>;
+  } catch {
+    return {};
+  }
+}
+
+function existingContactId(error: Record<string, unknown>): string | null {
+  if (error.category !== "CONFLICT" || typeof error.message !== "string") return null;
+  return error.message.match(/ID: (\d+)/)?.[1] ?? null;
 }
 
 export async function POST(request: Request) {
@@ -58,74 +80,69 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid email format" }, { status: 400 });
     }
 
-    // HubSpot integration
+    // A successful response means the enquiry reached the system of record.
     const hubspotToken = process.env.HUBSPOT_ACCESS_TOKEN;
-    if (hubspotToken) {
-      const hubspotData = {
+    if (!hubspotToken) {
+      console.error("Enquiry delivery unavailable: HubSpot is not configured");
+      return providerError(503);
+    }
+
+    const contactProperties = {
+      firstname: firstName,
+      lastname: lastName,
+      email,
+      phone: phone || "",
+      // Custom properties — create these in HubSpot first
+      fynx_audience_type: audience,
+      fynx_project_notes: message || "",
+      fynx_source_page: page,
+      fynx_form_source: source,
+      ...(utm_source && { utm_source }),
+      ...(utm_medium && { utm_medium }),
+      ...(utm_campaign && { utm_campaign }),
+    };
+
+    const hubspotHeaders = {
+      Authorization: `Bearer ${hubspotToken}`,
+      "Content-Type": "application/json",
+    };
+    const createResponse = await fetch(HUBSPOT_CONTACTS_URL, {
+      method: "POST",
+      headers: hubspotHeaders,
+      body: JSON.stringify({
         properties: {
-          firstname: firstName,
-          lastname: lastName,
-          email,
-          phone: phone || "",
+          ...contactProperties,
           hs_lead_status: "NEW",
           lifecyclestage: "lead",
-          // Custom properties — create these in HubSpot first
-          fynx_audience_type: audience,
-          fynx_project_notes: message || "",
-          fynx_source_page: page,
-          fynx_form_source: source,
-          ...(utm_source && { utm_source }),
-          ...(utm_medium && { utm_medium }),
-          ...(utm_campaign && { utm_campaign }),
         },
-      };
+      }),
+    });
 
-      const hubspotRes = await fetch(
-        "https://api.hubapi.com/crm/v3/objects/contacts",
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${hubspotToken}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(hubspotData),
-        }
-      );
+    if (!createResponse.ok) {
+      const createError = await readJson(createResponse);
+      const contactId = existingContactId(createError);
 
-      if (!hubspotRes.ok) {
-        // If contact exists, try to update
-        const hubspotError = await hubspotRes.json();
-        if (hubspotError.category === "CONFLICT") {
-          // Update existing contact
-          const existingId = hubspotError.message?.match(/ID: (\d+)/)?.[1];
-          if (existingId) {
-            await fetch(
-              `https://api.hubapi.com/crm/v3/objects/contacts/${existingId}`,
-              {
-                method: "PATCH",
-                headers: {
-                  Authorization: `Bearer ${hubspotToken}`,
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify({ properties: hubspotData.properties }),
-              }
-            );
-          }
-        } else {
-          console.error("HubSpot error:", hubspotError);
-        }
+      if (!contactId) {
+        console.error("Enquiry delivery failed: HubSpot create rejected", {
+          status: createResponse.status,
+        });
+        return providerError(502);
       }
-    } else {
-      // Log to console when HubSpot not configured
-      console.log("FYNX Enquiry (no HubSpot configured):", {
-        name: `${firstName} ${lastName}`,
-        email,
-        phone,
-        audience,
-        message,
-        source,
-        page,
+
+      // Preserve an existing contact's lifecycle and lead status. The form only
+      // refreshes their submitted details; create-only defaults stay create-only.
+      const updateResponse = await fetch(`${HUBSPOT_CONTACTS_URL}/${contactId}`, {
+        method: "PATCH",
+        headers: hubspotHeaders,
+        body: JSON.stringify({ properties: contactProperties }),
       });
+
+      if (!updateResponse.ok) {
+        console.error("Enquiry delivery failed: HubSpot update rejected", {
+          status: updateResponse.status,
+        });
+        return providerError(502);
+      }
     }
 
     return NextResponse.json({ success: true });
