@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { Section, SectionLabel, SectionTitle, FadeIn } from "@/components/section";
 import { Button } from "@/components/button";
 import { EnquiryForm } from "@/components/enquiry-form";
@@ -19,8 +20,9 @@ function Hero() {
   return (
     <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
       {/* Video hero with static image fallback */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <video
+          aria-hidden="true"
           autoPlay
           loop
           muted
@@ -31,9 +33,11 @@ function Hero() {
           <source src="/images/hero/crane-moment-hero.mp4" type="video/mp4" />
         </video>
         <noscript>
-          <img
+          <Image
+            fill
+            sizes="100vw"
             src="/images/hero/crane-moment.webp"
-            alt=""
+            alt="A timber-clad home module suspended above the site by crane cables"
             className="absolute inset-0 w-full h-full object-cover opacity-[0.10]"
           />
         </noscript>
@@ -63,11 +67,8 @@ function Hero() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-[0.95] mb-8"
             >
-              Your bank funds
-              <br />
-              slabs and frames.
-              <br />
-              <span className="text-gradient-gold">Your home starts in a factory.</span>
+              Prefab and Modular Construction Finance{" "}
+              <span className="text-gradient-gold">Australia | FYNX</span>
             </motion.h1>
 
             <motion.p
@@ -76,9 +77,9 @@ function Hero() {
               transition={{ duration: 0.6, delay: 0.5 }}
               className="text-lg md:text-xl text-fynx-text-secondary max-w-xl mb-10 leading-relaxed"
             >
-              FYNX is specialist finance for prefab and modular construction.
+              FYNX provides specialist prefab construction finance and modular home finance.
               We fund off-site manufacturing milestones — not just what happens
-              on your land. Australia-wide.
+              on your land.
             </motion.p>
 
             <motion.div
@@ -118,7 +119,7 @@ function Hero() {
 function Problem() {
   return (
     <Section className="bg-fynx-dark relative overflow-hidden">
-      <BackgroundImage src="/images/sections/factory-interior.webp" alt="" opacity={0.06} />
+      <BackgroundImage src="/images/sections/factory-interior.webp" alt="Timber wall panels lined up for assembly on a factory production line" opacity={0.06} />
       <SectionLabel>The Problem</SectionLabel>
       <div className="grid md:grid-cols-2 gap-16 items-start">
         <div>
@@ -261,6 +262,9 @@ function Mismatch() {
           </div>
         </FadeIn>
       </div>
+      <p className="mt-8 text-lg text-fynx-text-secondary">
+        This mismatch is the gap FYNX is built to address.
+      </p>
     </Section>
   );
 }
@@ -400,7 +404,7 @@ function Audiences() {
               ))}
             </ul>
             <Button href="/prefab-home-finance" variant="outline">
-              Explore home finance
+              Explore prefab home finance
             </Button>
           </div>
         </FadeIn>
@@ -435,7 +439,7 @@ function Audiences() {
               ))}
             </ul>
             <Button href="/developer-finance" variant="outline">
-              Explore developer finance
+              Explore modular developer finance
             </Button>
           </div>
         </FadeIn>
@@ -577,7 +581,7 @@ function Partners() {
               href="https://fabulr.com.au"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-fynx-gold hover:text-fynx-gold-light transition-colors"
+              className="font-semibold underline underline-offset-4 text-fynx-gold hover:text-fynx-gold-light transition-colors"
             >
               Fabulr
             </a>{" "}
@@ -605,7 +609,7 @@ function Partners() {
 function CTASection() {
   return (
     <Section id="enquiry" className="bg-fynx-dark relative overflow-hidden" grid>
-      <BackgroundImage src="/images/sections/completed-home.webp" alt="" opacity={0.05} />
+      <BackgroundImage src="/images/sections/completed-home.webp" alt="Completed timber-clad home with a glazed entrance" opacity={0.05} />
       <div className="grid md:grid-cols-2 gap-16 items-start">
         <div>
           <SectionLabel>Get Started</SectionLabel>

@@ -10,7 +10,7 @@ import { BackgroundImage } from "@/components/background-image";
 function Hero() {
   return (
     <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden">
-      <BackgroundImage src="/images/sections/townhouse-dev.webp" alt="" opacity={0.08} priority />
+      <BackgroundImage src="/images/sections/townhouse-dev.webp" alt="Row of two-storey townhouses with timber cladding and landscaped frontages" opacity={0.08} priority />
       <div className="absolute inset-0 grid-bg opacity-30" />
       <div className="relative max-w-7xl mx-auto px-6">
         <motion.div
@@ -124,7 +124,7 @@ function PainPoints() {
 function Differentiation() {
   return (
     <Section className="relative overflow-hidden">
-      <BackgroundImage src="/images/sections/factory-interior.webp" alt="" opacity={0.05} />
+      <BackgroundImage src="/images/sections/factory-interior.webp" alt="Timber wall panels lined up for assembly on a factory production line" opacity={0.05} />
       <SectionLabel>How FYNX Is Different</SectionLabel>
       <SectionTitle className="max-w-3xl">
         Not another private credit provider with a construction add-on

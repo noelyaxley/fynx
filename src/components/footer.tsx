@@ -63,10 +63,19 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="mt-16 pt-8 border-t border-fynx-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <p className="text-xs text-fynx-text-muted">
-            &copy; {new Date().getFullYear()} FYNX. All rights reserved. Sydney,
-            Australia.
-          </p>
+          <div className="space-y-2 text-xs text-fynx-text-muted">
+            <p>
+              &copy; {new Date().getFullYear()} FYNX. All rights reserved. Sydney,
+              Australia.
+            </p>
+            <a
+              href="https://noelyaxley.com"
+              rel="noopener"
+              className="inline-block hover:text-fynx-text-secondary hover:underline"
+            >
+              Built by AI Creative
+            </a>
+          </div>
           <p className="text-xs text-fynx-text-muted max-w-xl leading-relaxed">
             FYNX provides general information only and does not provide financial
             product advice. Any finance arrangement is subject to eligibility,

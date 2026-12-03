@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
 import { PrefabHomeFinanceContent } from "./content";
 
-export const metadata: Metadata = {
-  title: "Prefab & Modular Home Finance",
-  description:
-    "Finance your prefab or modular home with a specialist who understands off-site construction. Progress funding during manufacture, accredited partners, digital process. Australia-wide.",
-  openGraph: {
-    title: "Prefab & Modular Home Finance | FYNX",
-    description:
-      "Specialist finance for prefab and modular homes across Australia. Off-site milestone funding from factory to completion.",
-  },
-};
+export const metadata = pageMetadata("/prefab-home-finance");
 
 export default function PrefabHomeFinancePage() {
-  return <PrefabHomeFinanceContent />;
+  return (
+    <>
+      <BreadcrumbSchema path="/prefab-home-finance" />
+      <PrefabHomeFinanceContent />
+    </>
+  );
 }

@@ -1,15 +1,14 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteOrigin } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://fynx.com.au";
-
   return [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/prefab-home-finance`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/developer-finance`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/how-it-works`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/faq`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteOrigin}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteOrigin}/prefab-home-finance`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteOrigin}/developer-finance`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteOrigin}/how-it-works`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteOrigin}/about`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteOrigin}/faq`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteOrigin}/contact`, changeFrequency: "monthly", priority: 0.8 },
   ];
 }

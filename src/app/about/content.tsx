@@ -76,7 +76,11 @@ function WhyWeExist() {
               land.
             </p>
             <p className="text-fynx-gold font-medium">
-              FYNX is built to solve exactly this mismatch.
+              FYNX offers{" "}
+              <Link href="/prefab-home-finance" className="underline underline-offset-4">prefab home finance</Link>
+              {" "}and{" "}
+              <Link href="/developer-finance" className="underline underline-offset-4">modular developer finance</Link>
+              {" "}for projects with off-site construction milestones.
             </p>
           </div>
         </FadeIn>
@@ -153,7 +157,7 @@ function Separation() {
                 href="https://fabulr.com.au"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-fynx-gold hover:text-fynx-gold-light transition-colors"
+                className="font-semibold underline underline-offset-4 text-fynx-gold hover:text-fynx-gold-light transition-colors"
               >
                 Fabulr
               </a>{" "}

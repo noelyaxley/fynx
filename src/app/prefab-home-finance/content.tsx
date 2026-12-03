@@ -10,7 +10,7 @@ import { BackgroundImage } from "@/components/background-image";
 function Hero() {
   return (
     <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden">
-      <BackgroundImage src="/images/hero/crane-moment.webp" alt="" opacity={0.08} priority />
+      <BackgroundImage src="/images/hero/crane-moment.webp" alt="A timber-clad home module suspended above the site by crane cables" opacity={0.08} priority />
       <div className="absolute inset-0 grid-bg opacity-30" />
       <div className="relative max-w-7xl mx-auto px-6">
         <motion.div
@@ -65,7 +65,7 @@ function Hero() {
 function Education() {
   return (
     <Section className="bg-fynx-dark relative overflow-hidden">
-      <BackgroundImage src="/images/details/blueprint-drawing.webp" alt="" opacity={0.05} />
+      <BackgroundImage src="/images/details/blueprint-drawing.webp" alt="Dimensioned floor plan for a modular home" opacity={0.05} />
       <SectionLabel>How Construction Loans Work</SectionLabel>
       <SectionTitle className="max-w-3xl">
         First, understand the standard model

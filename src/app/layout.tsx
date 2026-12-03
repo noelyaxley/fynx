@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { pages, pageMetadata, siteOrigin } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 
@@ -17,13 +19,12 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fynx.com.au"),
+  ...pageMetadata("/"),
+  metadataBase: new URL(siteOrigin),
   title: {
-    default: "FYNX | Modern Construction Finance for Australia",
+    default: pages["/"].title,
     template: "%s | FYNX",
   },
-  description:
-    "Specialist finance for prefab and modular construction. Funding designed for the way modern homes are actually built. Sydney-based, Australia-wide.",
   keywords: [
     "prefab home finance Australia",
     "modular home finance",
@@ -36,30 +37,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "FYNX" }],
   creator: "FYNX",
-  openGraph: {
-    type: "website",
-    locale: "en_AU",
-    url: "https://fynx.com.au",
-    siteName: "FYNX",
-    title: "FYNX | Modern Construction Finance for Australia",
-    description:
-      "Specialist finance for prefab and modular construction. Funding designed for the way modern homes are actually built.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "FYNX — Modern Construction Finance",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "FYNX | Modern Construction Finance for Australia",
-    description:
-      "Specialist finance for prefab and modular construction across Australia.",
-    images: ["/og-image.png"],
-  },
   robots: {
     index: true,
     follow: true,
@@ -71,9 +48,9 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://fynx.com.au/#organization",
+      "@id": `${siteOrigin}/#organization`,
       name: "FYNX",
-      url: "https://fynx.com.au",
+      url: siteOrigin,
       description:
         "Specialist finance platform for prefab and modular construction across Australia.",
       areaServed: {
@@ -88,10 +65,10 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://fynx.com.au/#website",
-      url: "https://fynx.com.au",
+      "@id": `${siteOrigin}/#website`,
+      url: siteOrigin,
       name: "FYNX",
-      publisher: { "@id": "https://fynx.com.au/#organization" },
+      publisher: { "@id": `${siteOrigin}/#organization` },
     },
   ],
 };
@@ -107,10 +84,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
       </head>
       <body className="min-h-full flex flex-col font-body">
         <a

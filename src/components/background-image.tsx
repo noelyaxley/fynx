@@ -22,7 +22,7 @@ export function BackgroundImage({
   return (
     <div
       className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}
-      aria-hidden="true"
+      aria-hidden={alt ? undefined : true}
     >
       <Image
         src={src}

@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
 import { DeveloperFinanceContent } from "./content";
 
-export const metadata: Metadata = {
-  title: "Developer Construction Finance",
-  description:
-    "Specialist construction finance for modular and prefab residential developments. Modular-aware underwriting, flexible capital structures, factory-aligned milestones. Australia-wide.",
-  openGraph: {
-    title: "Developer Construction Finance | FYNX",
-    description:
-      "Capital for modular residential projects. Senior debt, mezzanine, and structured finance for developers building with modern methods.",
-  },
-};
+export const metadata = pageMetadata("/developer-finance");
 
 export default function DeveloperFinancePage() {
-  return <DeveloperFinanceContent />;
+  return (
+    <>
+      <BreadcrumbSchema path="/developer-finance" />
+      <DeveloperFinanceContent />
+    </>
+  );
 }

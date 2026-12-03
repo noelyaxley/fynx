@@ -13,8 +13,10 @@ export function ModuleAssembly() {
   const muted = "#8A8A96";
 
   return (
-    <div className="relative w-full max-w-lg mx-auto" aria-hidden="true">
+    <div className="relative w-full max-w-lg mx-auto">
       <svg
+        role="img"
+        aria-label="Two prefabricated modules are lowered onto a slab and joined under one roof."
         viewBox="0 0 480 300"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

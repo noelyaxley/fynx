@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
 import { AboutContent } from "./content";
 
-export const metadata: Metadata = {
-  title: "About FYNX",
-  description:
-    "FYNX is a specialist finance platform for prefab and modular construction. Sydney-based, Australia-wide. Independent, focused, and built for modern building methods.",
-  openGraph: {
-    title: "About FYNX | Modern Construction Finance",
-    description:
-      "Specialist finance platform for prefab and modular construction. Sydney-based, Australia-wide. Independent and purpose-built.",
-  },
-};
+export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
-  return <AboutContent />;
+  return (
+    <>
+      <BreadcrumbSchema path="/about" />
+      <AboutContent />
+    </>
+  );
 }

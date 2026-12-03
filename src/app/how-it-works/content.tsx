@@ -132,7 +132,7 @@ function Process() {
 function Milestones() {
   return (
     <Section grid className="relative overflow-hidden">
-      <BackgroundImage src="/images/details/precision-connection.webp" alt="" opacity={0.04} />
+      <BackgroundImage src="/images/details/precision-connection.webp" alt="Bolted steel bracket joining a timber post to a beam" opacity={0.04} />
       <SectionLabel>Milestone Engine</SectionLabel>
       <SectionTitle className="max-w-3xl mb-6">
         Funding milestones that match your build
