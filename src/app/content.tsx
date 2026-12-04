@@ -10,6 +10,21 @@ import { ModuleAssembly } from "@/components/module-assembly";
 import { BackgroundImage } from "@/components/background-image";
 import { StickyQualifyBar } from "@/components/sticky-qualify-bar";
 
+const SOURCES_CHECKED = "checked 5 December 2026";
+
+function SourceLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-2 hover:text-fynx-gold"
+    >
+      {children}
+    </a>
+  );
+}
+
 /* ============================================
    FYNX Homepage
    Pacing: Hook → Problem → Education → CTA band → Solution → Audiences → CTA band → Proof → Partners → CTA
@@ -135,9 +150,17 @@ function Problem() {
             <p className="mt-4 text-fynx-text-secondary leading-relaxed text-lg">
               It breaks when your home is manufactured in a factory — where
               substantial value is created before anything appears on your land.
-              Borrowers have historically needed to cover{" "}
-              <strong className="text-fynx-text">20–90% of the build cost</strong>{" "}
-              out of pocket before traditional finance kicks in.
+              Before its 2025 policy change, CommBank said prefab buyers had been
+              funding{" "}
+              <strong className="text-fynx-text">up to 90% of the upfront costs</strong>{" "}
+              themselves before finance kicked in.
+            </p>
+            <p className="mt-2 text-xs text-fynx-text-muted">
+              Source:{" "}
+              <SourceLink href="https://www.commbank.com.au/articles/newsroom/2025/01/CBA-backs-prefab-construction-industry.html">
+                CommBank newsroom, 31 January 2025
+              </SourceLink>
+              , {SOURCES_CHECKED}.
             </p>
           </FadeIn>
         </div>
@@ -146,23 +169,27 @@ function Problem() {
             {[
               {
                 stat: "~5%",
-                label: "of Australian homes are built with prefab or modular methods — low penetration, high policy interest",
-                source: "Housing Australia NHIF Review",
+                label: "of new homes in Australia are prefabricated or modular, on Housing Australia's estimate: low penetration, high policy interest",
+                source: "Housing Australia, NHIF Review (July 2018 to December 2024)",
+                href: "https://www.housingaustralia.gov.au/sites/default/files/2025-07/Housing%20Australia%20NHIF%20Review%20PDF%202024.pdf",
               },
               {
                 stat: "79,000",
-                label: "dwellings short of demand forecast over the Housing Accord period — supply is structurally undersupplied",
-                source: "NHSAC State of the Housing System 2025",
+                label: "fewer dwellings than forecast underlying demand over the Housing Accord period, after demolitions",
+                source: "NHSAC, State of the Housing System 2025",
+                href: "https://www.nhsac.gov.au/sites/nhsac.gov.au/files/2025-05/ar-state-housing-system-2025.pdf",
               },
               {
                 stat: "12 weeks",
-                label: "potential factory build time vs 12+ months for traditional on-site construction",
-                source: "CommBank / prefabAUS",
+                label: "for a prefab home to be ready, against around 12 months on average for a traditional build, according to CommBank",
+                source: "CommBank, Prefab homes",
+                href: "https://www.commbank.com.au/home-loans/prefab-homes.html",
               },
               {
-                stat: "27%",
-                label: "of all company failures in Australia are in construction — lender caution around builder risk is well-founded",
-                source: "ASIC 2023-24",
+                stat: "~27%",
+                label: "of Australian companies entering external administration for the first time in 2023–24 were in construction: lender caution around builder risk is well-founded",
+                source: "ASIC insolvency statistics, Series 1",
+                href: "https://www.asic.gov.au/about-asic/corporate-publications/statistics/insolvency-statistics/",
               },
             ].map((item) => (
               <div
@@ -175,7 +202,9 @@ function Problem() {
                 <p className="text-sm text-fynx-text-secondary leading-relaxed">
                   {item.label}
                 </p>
-                <p className="text-xs text-fynx-text-muted mt-1">{item.source}</p>
+                <p className="text-xs text-fynx-text-muted mt-1">
+                  <SourceLink href={item.href}>{item.source}</SourceLink>, {SOURCES_CHECKED}
+                </p>
               </div>
             ))}
           </div>
@@ -468,14 +497,27 @@ function Proof() {
           {
             title: "CommBank launched prefab-specific lending",
             description:
-              "In 2025, CommBank became the first major bank to join prefabAUS and offer progress payments during off-site manufacture — up to 60% of contract price for general customers, 80% for assessed manufacturers. No other Big Four bank has followed.",
+              "In January 2025, CommBank announced it would become the first bank to join prefabAUS. It now describes itself as the first major bank to offer finance during off-site construction: up to 80% of the build contract price with a CommBank Assessed Manufacturer, and up to 60% of the contract price or 120% of land equity with other manufacturers. As at 5 December 2026, we found no published prefab off-site policy from ANZ, NAB or Westpac.",
             implication: "The gap between one bank's response and the rest of the market is exactly where FYNX operates.",
+            sources: [
+              {
+                label: "CommBank newsroom",
+                href: "https://www.commbank.com.au/articles/newsroom/2025/01/CBA-backs-prefab-construction-industry.html",
+              },
+              { label: "CommBank prefab homes", href: "https://www.commbank.com.au/home-loans/prefab-homes.html" },
+            ],
           },
           {
-            title: "$174M in government MMC funding",
+            title: "Federal funding for prefab and modular construction",
             description:
-              "Federal and state governments have invested $174 million in modern methods of construction. Queensland targets 50% MMC in government projects. NSW is mandating prefab as \"building work\" under the Building Code. Victoria funds regulatory parity.",
+              "In October 2026 the federal government launched a $39.3 million Advancing Prefabricated and Modular Construction program. Its broader work includes $4 million for a voluntary national certification scheme to make prefabricated housing simpler and faster to approve under the National Construction Code.",
             implication: "Policy is creating demand for modular housing that the finance system hasn't caught up with.",
+            sources: [
+              {
+                label: "Minister for Housing, 19 October 2026",
+                href: "https://ministers.treasury.gov.au/ministers/clare-oneil-2025/media-releases/building-more-homes-faster-modern-construction",
+              },
+            ],
           },
           {
             title: "prefabAUS: 180+ members and growing",
@@ -484,9 +526,15 @@ function Proof() {
             implication: "The ecosystem is professionalising. FYNX is designed to plug into it.",
           },
           {
-            title: "APRA reviewing construction risk weights",
+            title: "APRA lowers capital for lower-risk development lending",
             description:
-              "The prudential regulator is consulting on more granular risk weights for development lending — potentially making well-structured modular finance more capital-efficient for the institutions behind it.",
+              "On 2 December 2026, APRA finalised changes that reduce standardised capital requirements for lower-risk residential land acquisition, development and construction lending, effective from 1 April 2027. That can make well-structured modular finance more capital-efficient for the institutions behind it.",
+            sources: [
+              {
+                label: "APRA, 2 December 2026",
+                href: "https://www.apra.gov.au/news-and-publications/apra-announces-updates-credit-risk-capital-framework",
+              },
+            ],
             implication: "Regulatory tailwinds are building for specialist construction finance models.",
           },
         ].map((item, i) => (
@@ -501,6 +549,18 @@ function Proof() {
               <p className="text-sm text-fynx-gold leading-relaxed">
                 {item.implication}
               </p>
+              {item.sources && (
+                <p className="mt-4 text-xs text-fynx-text-muted">
+                  Sources:{" "}
+                  {item.sources.map((source, i) => (
+                    <span key={source.href}>
+                      {i > 0 && "; "}
+                      <SourceLink href={source.href}>{source.label}</SourceLink>
+                    </span>
+                  ))}
+                  , {SOURCES_CHECKED}.
+                </p>
+              )}
             </div>
           </FadeIn>
         ))}
