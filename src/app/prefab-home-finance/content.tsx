@@ -99,6 +99,17 @@ function Education() {
             That assumption breaks down completely when your home is being
             manufactured in a factory, potentially hundreds of kilometres away.
           </p>
+          <p className="text-base">
+            See what each major bank publishes in{" "}
+            <Link href="/guides/australian-bank-prefab-loan-policies-compared" className="text-fynx-gold underline underline-offset-4 hover:text-fynx-gold-light">
+              prefab home loans: bank policies compared
+            </Link>
+            , or estimate the cash you might fund before delivery with the{" "}
+            <Link href="/calculator/prefab-progress-payment-estimator" className="text-fynx-gold underline underline-offset-4 hover:text-fynx-gold-light">
+              prefab progress payment estimator
+            </Link>
+            .
+          </p>
         </div>
       </FadeIn>
     </Section>

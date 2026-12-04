@@ -47,7 +47,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "FinancialService"],
       "@id": `${siteOrigin}/#organization`,
       name: "FYNX",
       url: siteOrigin,

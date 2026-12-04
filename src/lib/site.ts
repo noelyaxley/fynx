@@ -9,10 +9,10 @@ export const pages = {
       "Specialist finance for prefab and modular construction. Milestone-based funding that follows the build from factory floor to finished home across Australia.",
   },
   "/prefab-home-finance": {
-    title: "Prefab & Modular Home Finance",
+    title: "How Prefab Construction Loans Work in Australia",
     description:
-      "Finance your prefab or modular home with a specialist who understands off-site construction. Progress funding during manufacture, accredited partners, digital process. Australia-wide.",
-    socialTitle: "Prefab & Modular Home Finance | FYNX",
+      "Why construction loans pay against on-site stages, what changes for prefab and modular homes, and how FYNX structures finance around factory milestones.",
+    socialTitle: "How Prefab Construction Loans Work in Australia | FYNX",
     socialDescription:
       "Specialist finance for prefab and modular homes across Australia. Off-site milestone funding from factory to completion.",
   },
@@ -23,6 +23,30 @@ export const pages = {
     socialTitle: "Developer Construction Finance | FYNX",
     socialDescription:
       "Capital for modular residential projects. Senior debt, mezzanine, and structured finance for developers building with modern methods.",
+  },
+  "/multi-dwelling-modular-developer-finance": {
+    title: "Multi-Dwelling Modular Development Finance",
+    description:
+      "Finance for duplexes, terraces, manor houses and worker housing built off-site in Australia. What lenders check and how factory milestones change the plan.",
+    socialTitle: "Multi-Dwelling Modular Development Finance | FYNX",
+    socialDescription:
+      "Finance for duplexes, terraces, manor houses and worker accommodation built off-site. How factory milestones change the funding plan.",
+  },
+  "/guides/australian-bank-prefab-loan-policies-compared": {
+    title: "Prefab Home Loans Australia: Bank Policies Compared",
+    description:
+      "How CommBank, ANZ, NAB and Westpac describe construction loan progress payments, and what changes when your prefab home is built in a factory.",
+    socialTitle: "Prefab Home Loans Australia: Bank Policies Compared | FYNX",
+    socialDescription:
+      "On-site construction loan stages versus factory milestones, with each bank's published policy and the date we checked it.",
+  },
+  "/calculator/prefab-progress-payment-estimator": {
+    title: "Prefab Progress Payment Estimator",
+    description:
+      "Estimate how much cash you may need to fund before your prefab home reaches site. Compare on-site-only funding with a lender that funds off-site construction.",
+    socialTitle: "Prefab Progress Payment Estimator | FYNX",
+    socialDescription:
+      "Enter your land value and prefab contract price to see an illustrative estimate of the cash you fund before delivery.",
   },
   "/how-it-works": {
     title: "How It Works",
