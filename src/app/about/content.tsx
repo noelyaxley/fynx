@@ -154,7 +154,7 @@ function Separation() {
               FYNX works closely with accredited prefab manufacturers and
               delivery partners, including{" "}
               <a
-                href="https://fabulr.com.au"
+                href="https://www.fabulr.com.au"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold underline underline-offset-4 text-fynx-gold hover:text-fynx-gold-light transition-colors"

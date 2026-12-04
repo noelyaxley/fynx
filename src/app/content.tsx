@@ -68,7 +68,7 @@ function Hero() {
               className="font-display text-4xl md:text-6xl xl:text-7xl font-bold leading-[0.95] mb-8"
             >
               Prefab and Modular Construction Finance{" "}
-              <span className="text-gradient-gold">Australia | FYNX</span>
+              <span className="text-gradient-gold">Across Australia</span>
             </motion.h1>
 
             <motion.p
@@ -578,7 +578,7 @@ function Partners() {
             network of accredited prefab manufacturers and delivery partners —
             including{" "}
             <a
-              href="https://fabulr.com.au"
+              href="https://www.fabulr.com.au"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold underline underline-offset-4 text-fynx-gold hover:text-fynx-gold-light transition-colors"

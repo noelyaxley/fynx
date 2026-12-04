@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/app/api/enquiry/route.test.ts"
+    "test": "node --experimental-strip-types --test src/app/api/enquiry/route.test.ts src/app/calculator/prefab-progress-payment-estimator/calc.test.ts"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",

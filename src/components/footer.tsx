@@ -5,8 +5,13 @@ const footerLinks = {
   Finance: [
     { href: "/prefab-home-finance", label: "Prefab Home Finance" },
     { href: "/developer-finance", label: "Developer Finance" },
+    { href: "/multi-dwelling-modular-developer-finance", label: "Multi-Dwelling Modular Finance" },
     { href: "/how-it-works", label: "How It Works" },
     { href: "/faq", label: "FAQ" },
+  ],
+  Resources: [
+    { href: "/guides/australian-bank-prefab-loan-policies-compared", label: "Bank Prefab Policies Compared" },
+    { href: "/calculator/prefab-progress-payment-estimator", label: "Progress Payment Estimator" },
   ],
   Company: [
     { href: "/about", label: "About FYNX" },
@@ -18,7 +23,7 @@ export function Footer() {
   return (
     <footer className="bg-fynx-dark border-t border-fynx-border">
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-12">
           {/* Brand */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-2.5 mb-4">

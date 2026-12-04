@@ -387,6 +387,11 @@ function ProjectTypes() {
 
       <FadeIn delay={0.4}>
         <p className="mt-8 text-sm text-fynx-text-muted text-center">
+          Planning duplexes, terraces or worker accommodation?{" "}
+          <Link href="/multi-dwelling-modular-developer-finance" className="text-fynx-gold hover:text-fynx-gold-light">
+            Multi-dwelling modular finance →
+          </Link>
+          {" · "}
           Building a single prefab home?{" "}
           <Link href="/prefab-home-finance" className="text-fynx-gold hover:text-fynx-gold-light">
             See prefab home finance →
