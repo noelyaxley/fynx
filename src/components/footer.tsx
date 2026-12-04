@@ -11,6 +11,7 @@ const footerLinks = {
   ],
   Resources: [
     { href: "/guides/australian-bank-prefab-loan-policies-compared", label: "Bank Prefab Policies Compared" },
+    { href: "/guides/prefab-home-loan-off-site-payments", label: "Off-Site Progress Payments" },
     { href: "/calculator/prefab-progress-payment-estimator", label: "Progress Payment Estimator" },
   ],
   Company: [

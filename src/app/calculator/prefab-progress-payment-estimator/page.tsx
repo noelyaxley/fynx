@@ -66,6 +66,10 @@ export default function PrefabProgressPaymentEstimatorPage() {
                 <TextLink href="/guides/australian-bank-prefab-loan-policies-compared">
                   prefab home loans: bank policies compared
                 </TextLink>
+                , and what to check before you sign in{" "}
+                <TextLink href="/guides/prefab-home-loan-off-site-payments">
+                  how off-site progress payments work
+                </TextLink>
                 .
               </p>
             </div>

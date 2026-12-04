@@ -29,7 +29,7 @@ function Hero() {
           transition={{ delay: 0.2 }}
           className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-[0.95] max-w-4xl mb-8"
         >
-          Finance your prefab home
+          Finance your prefab home{" "}
           <br />
           <span className="text-gradient-gold">from factory to foundation</span>
         </motion.h1>
@@ -107,6 +107,10 @@ function Education() {
             , or estimate the cash you might fund before delivery with the{" "}
             <Link href="/calculator/prefab-progress-payment-estimator" className="text-fynx-gold underline underline-offset-4 hover:text-fynx-gold-light">
               prefab progress payment estimator
+            </Link>
+            . Before you sign a manufacturing contract, read{" "}
+            <Link href="/guides/prefab-home-loan-off-site-payments" className="text-fynx-gold underline underline-offset-4 hover:text-fynx-gold-light">
+              how off-site progress payments work for prefab homes
             </Link>
             .
           </p>

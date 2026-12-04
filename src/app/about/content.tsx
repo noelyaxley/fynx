@@ -26,7 +26,7 @@ function Hero() {
           transition={{ delay: 0.2 }}
           className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-[0.95] max-w-4xl mb-8"
         >
-          The finance layer for
+          The finance layer for{" "}
           <br />
           <span className="text-gradient-gold">modern construction</span>
         </motion.h1>
