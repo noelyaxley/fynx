@@ -51,6 +51,13 @@ const jsonLd = {
       "@id": `${siteOrigin}/#organization`,
       name: "FYNX",
       url: siteOrigin,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteOrigin}/images/fynx-logo.png`,
+        width: 561,
+        height: 560,
+      },
+      image: `${siteOrigin}/og-image.png`,
       description:
         "Specialist finance platform for prefab and modular construction across Australia.",
       areaServed: {

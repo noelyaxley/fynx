@@ -29,7 +29,7 @@ export const faqs: FAQCategory[] = [
       },
       {
         q: "What happens if the manufacturer or builder fails during construction?",
-        a: "This is a real risk — construction represents 27% of all company failures in Australia (ASIC 2023-24). FYNX mitigates this through our manufacturer accreditation process, which assesses financial stability, completion history, and insurance coverage. We also structure milestone payments to limit exposure at each stage. This doesn't eliminate risk, but it manages it more carefully than a generic lender would.",
+        a: "This is a real risk. In 2023–24, about 27% of Australian companies entering external administration for the first time were in construction (ASIC insolvency statistics, Series 1, checked 5 December 2026). FYNX mitigates this through our manufacturer accreditation process, which assesses financial stability, completion history, and insurance coverage. We also structure milestone payments to limit exposure at each stage. This doesn't eliminate risk, but it manages it more carefully than a generic lender would.",
       },
       {
         q: "Do I need a fixed-price building contract?",

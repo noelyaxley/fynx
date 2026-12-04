@@ -29,7 +29,7 @@ function Hero() {
           transition={{ delay: 0.2 }}
           className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-[0.95] max-w-4xl mb-8"
         >
-          Developer finance for
+          Developer finance for{" "}
           <br />
           <span className="text-gradient-gold">modular residential projects</span>
         </motion.h1>
@@ -303,22 +303,26 @@ function MarketContext() {
               {
                 stat: "177,000",
                 label: "dwellings completed in 2024 against ~223,000 underlying demand",
-                source: "NHSAC 2025",
+                source: "NHSAC, State of the Housing System 2025",
+                href: "https://www.nhsac.gov.au/sites/nhsac.gov.au/files/2025-05/ar-state-housing-system-2025.pdf",
               },
               {
                 stat: "20-50%",
-                label: "potential reduction in build times with modular construction methods",
-                source: "NHSAC / overseas evidence",
+                label: "shorter build times for modular construction than traditional on-site builds, in overseas evidence cited by NHSAC",
+                source: "NHSAC, State of the Housing System 2025",
+                href: "https://www.nhsac.gov.au/sites/nhsac.gov.au/files/2025-05/ar-state-housing-system-2025.pdf",
               },
               {
-                stat: "65%",
-                label: "typical maximum LVR observed in bank development lending",
-                source: "APRA CRE review",
+                stat: "1 April 2027",
+                label: "when APRA's lower capital requirements for lower-risk residential development and construction lending take effect",
+                source: "APRA, 2 December 2026",
+                href: "https://www.apra.gov.au/news-and-publications/apra-announces-updates-credit-risk-capital-framework",
               },
               {
-                stat: "$174M",
-                label: "in federal and state government funding for modern methods of construction",
-                source: "prefabAUS 2025",
+                stat: "$39.3M",
+                label: "federal program launched in October 2026 to advance prefabricated and modular construction",
+                source: "Minister for Housing, 19 October 2026",
+                href: "https://ministers.treasury.gov.au/ministers/clare-oneil-2025/media-releases/building-more-homes-faster-modern-construction",
               },
             ].map((item) => (
               <div
@@ -329,7 +333,17 @@ function MarketContext() {
                   {item.stat}
                 </div>
                 <p className="text-sm text-fynx-text-secondary">{item.label}</p>
-                <p className="text-xs text-fynx-text-muted mt-1">{item.source}</p>
+                <p className="text-xs text-fynx-text-muted mt-1">
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-fynx-gold"
+                  >
+                    {item.source}
+                  </a>
+                  , checked 5 December 2026
+                </p>
               </div>
             ))}
           </div>

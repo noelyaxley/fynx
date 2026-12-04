@@ -286,6 +286,13 @@ export default function BankPrefabPoliciesGuidePage() {
           </TextLink>
           . Every assumption in it is an input you can change.
         </p>
+        <p>
+          For what to lock down in the contract before the factory stage starts, read{" "}
+          <TextLink href="/guides/prefab-home-loan-off-site-payments">
+            how off-site progress payments work for prefab homes
+          </TextLink>
+          .
+        </p>
       </ContentSection>
 
       <ContentSection label="Risks" title="What to check before you sign">
